@@ -1,0 +1,198 @@
+/* navigation.css — dashboard cards and the help window */
+
+#dashboardView {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2.4rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 40%, #ede9fe 100%);
+}
+
+.dashboard-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.4rem;
+  width: 100%;
+  max-width: 120rem;
+}
+
+.dash-preview-card {
+  --card-accent: var(--clr-primary);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 1.4rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s;
+}
+
+.dash-preview-card:hover {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1), 0 0 0 2px var(--card-accent);
+  transform: translateY(-6px);
+}
+
+.dash-preview-card[data-section="diagram"] { --card-accent: #3b82f6; }
+.dash-preview-card[data-section="formula"] { --card-accent: #8b5cf6; }
+.dash-preview-card[data-section="observation"] { --card-accent: #f59e0b; }
+.dash-preview-card[data-section="calculation"] { --card-accent: #6366f1; }
+.dash-preview-card[data-section="results"] { --card-accent: #f43f5e; }
+
+.dash-preview-area { position: relative; height: 20rem; overflow: hidden; }
+
+.dash-preview-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dash-preview-badge {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.dash-preview-badge img { width: 2.7rem; height: 2.7rem; }
+
+.dash-card-label {
+  padding: 1.3rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  color: #1e293b;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dash-diagram-img { height: 100%; padding: 1rem; object-fit: contain; }
+.dash-formula-primary { color: #0f172a; font-size: 2.6rem; }
+.dash-sim-bg { position: absolute; inset: 0; }
+
+.dash-obs-bg,
+.dash-calc-bg,
+.dash-results-bg { width: 100%; padding: 1.4rem; }
+
+.dash-obs-bg { padding-right: 6.4rem; }
+.dash-obs-table { width: 100%; border-collapse: collapse; color: #334155; font-size: 1.15rem; }
+.dash-obs-table th { padding: 0.5rem 0.8rem; background: #0f766e; color: #fff; text-align: left; }
+.dash-obs-table td { padding: 0.45rem 0.8rem; border-bottom: 1px solid #e8eef2; font-family: var(--mono); }
+
+.dash-calc-bg { display: grid; gap: 0.8rem; padding-right: 6.4rem; }
+
+.dash-calc-step {
+  display: grid;
+  padding: 0.6rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--clr-primary);
+  border-radius: 0.6rem;
+  background: #f8fafc;
+  color: #334155;
+  font-family: var(--mono);
+  font-size: 1.15rem;
+}
+
+.dash-calc-step b { color: var(--clr-primary); font-family: "Nunito", sans-serif; }
+
+.dash-results-bg {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+  align-content: center;
+  height: 100%;
+  padding-right: 6.4rem;
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fecdd3 100%);
+}
+
+.dash-result-pill { display: grid; padding: 0.6rem 0.9rem; border-radius: 0.8rem; background: #fff; color: #64748b; font-size: 1.05rem; }
+.dash-result-pill b { color: #be123c; font-family: var(--mono); font-size: 1.3rem; }
+
+/* ---- Help window ---- */
+.help-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.4rem;
+  background: rgba(15, 23, 42, 0.75);
+}
+
+.faq-modal-container {
+  display: flex;
+  flex-direction: column;
+  width: min(110rem, 100%);
+  height: min(72rem, 100%);
+  overflow: hidden;
+  border-radius: 1.6rem;
+  background: #fff;
+}
+
+.faq-modal-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.6rem 2.4rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.faq-modal-title { color: #0f172a; font-size: 2rem; line-height: 1.3; }
+
+.faq-close-btn {
+  flex: none;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  color: #64748b;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.faq-close-btn:hover { background: #e2e8f0; }
+.faq-modal-body { display: grid; flex: 1; grid-template-columns: 30rem 1fr; min-height: 0; }
+
+.faq-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.6rem;
+  overflow-y: auto;
+  border-right: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.faq-q-item {
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--clr-border);
+  border-radius: 1rem;
+  background: #fff;
+  color: #0f172a;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.faq-q-item:hover { border-color: var(--clr-primary); }
+.faq-q-item.is-active { border-color: var(--clr-primary-dark); background: var(--clr-primary-dark); color: #fff; }
+
+.faq-procedure-card { padding: 2.4rem 3rem; overflow-y: auto; color: #334155; font-size: 1.45rem; font-weight: 500; }
+.faq-procedure-card h3 { margin-bottom: 1.4rem; color: #0f172a; font-size: 2.1rem; }
+.faq-procedure-card ol { display: grid; gap: 1rem; padding-left: 2.2rem; }

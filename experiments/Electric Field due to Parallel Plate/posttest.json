@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "questions": [
+    {
+      "question": "The voltage across the plates is 3 kV and the separation is 10 cm. What is the field in the middle of the gap?",
+      "answers": {
+        "a": "0.3 kV/m",
+        "b": "3 kV/m",
+        "c": "30 kV/m",
+        "d": "300 kV/m"
+      },
+      "explanations": {
+        "a": "The separation must be in metres: 0.10 m.",
+        "b": "This is the voltage, not the field.",
+        "c": "E = 3000 V / 0.10 m = 30 000 V/m.",
+        "d": "This is ten times too large."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "A neutral foil touches the positive plate. What happens next?",
+      "answers": {
+        "a": "It becomes negative and sticks to the plate",
+        "b": "It stays neutral and hangs straight",
+        "c": "It becomes positive and is attracted by the same plate",
+        "d": "It becomes positive and is repelled towards the negative plate"
+      },
+      "explanations": {
+        "a": "Contact gives the foil charge of the same sign as the plate.",
+        "b": "A conductor in contact with a charged plate shares its charge.",
+        "c": "Charges of the same sign repel.",
+        "d": "The foil takes positive charge and is pushed along the field."
+      },
+      "correctAnswer": "d",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "The supply is disconnected and the plates stay charged. The plate area is then doubled. What happens to the field in the gap?",
+      "answers": {
+        "a": "It becomes about half",
+        "b": "It doubles",
+        "c": "It does not change",
+        "d": "It becomes zero"
+      },
+      "explanations": {
+        "a": "Q is fixed, so E = Q/(ε₀A) falls to about half.",
+        "b": "The same charge is spread over a larger area, so the field falls.",
+        "c": "This is true when V is fixed, not when Q is fixed.",
+        "d": "The plates are still charged."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "A positive foil hangs outside the plates, behind the positive plate, and is moved slowly away. What is observed?",
+      "answers": {
+        "a": "It is repelled, and the deflection becomes larger",
+        "b": "It is repelled, and the deflection becomes smaller",
+        "c": "It is attracted, and the deflection stays the same",
+        "d": "There is no force anywhere outside"
+      },
+      "explanations": {
+        "a": "The field outside becomes weaker with distance.",
+        "b": "The force follows the field, which dies away with distance.",
+        "c": "Like charges repel, and the field is not uniform outside.",
+        "d": "Finite plates have a weak field outside."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "A charged foil hangs in the middle of the gap. When is its deflection the smallest?",
+      "answers": {
+        "a": "When its face is towards the plates (φ = 0°)",
+        "b": "When it is turned by 45°",
+        "c": "When it is edge-on to the plates (φ = 90°)",
+        "d": "The deflection does not depend on the rotation"
+      },
+      "explanations": {
+        "a": "The whole force then acts across the face, so the deflection is the largest.",
+        "b": "Part of the force still acts across the face.",
+        "c": "The force acts in the plane of the foil, which cannot bend that way.",
+        "d": "Only the component of the force along the normal bends the foil: tan θ = qE cos φ/(mg)."
+      },
+      "correctAnswer": "c",
+      "difficulty": "advanced"
+    }
+  ]
+}
