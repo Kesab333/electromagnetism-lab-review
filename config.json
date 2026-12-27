@@ -62,7 +62,7 @@
       "enabled": true
     },
     {
-      "id": "Electric Field due to Parallel Plates",
+      "id": "electric-field-due-to-parallel-plates",
       "title": "Electric Field due to Parallel Plates",
       "path": "./experiments/electric-field-due-to-parallel-plates",
       "enabled": true
