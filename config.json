@@ -60,6 +60,12 @@
       "title": "Verification of Faraday's and Lenz's Law",
       "path": "./experiments/verification-of-faradays-and-lenzs-law",
       "enabled": true
+    },
+    {
+      "id": "Electric Field due to Parallel Plates",
+      "title": "Electric Field due to Parallel Plates",
+      "path": "./experiments/electric-field-due-to-parallel-plates",
+      "enabled": true
     }
   ]
 }
